@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رسالة ملكية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#070405;--wine:#3a0912;--wine2:#5a0f1c;--gold:#d4af37;--gold-lt:#f6e3a1;--gold-dk:#8a6a16;--ink:#f3e6c4;
+--goldgrad:linear-gradient(135deg,#8a6a16,#f6e3a1 35%,#d4af37 55%,#8a6a16 100%)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 0%,var(--wine2) 0%,var(--wine) 35%,var(--black) 80%);color:var(--ink);font-family:'Amiri','Traditional Arabic',serif;overflow:hidden;
+padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+.frame{position:fixed;inset:max(10px,env(safe-area-inset-top,0px)) 10px max(10px,env(safe-area-inset-bottom,0px)) 10px;border:2px solid var(--gold);pointer-events:none;z-index:50;box-shadow:0 0 18px rgba(212,175,55,.25),inset 0 0 18px rgba(212,175,55,.15)}
+.frame::before{content:"";position:absolute;inset:6px;border:1px solid var(--gold-dk)}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(246,227,161,.22) 50%,transparent 60%) -150% 0/250% 100% no-repeat;-webkit-mask:linear-gradient(#000,#000) content-box exclude,linear-gradient(#000,#000);mask-composite:exclude;padding:2px;animation:sheen 7s linear infinite}
+@keyframes sheen{to{background-position:150% 0}}
+.corner{position:fixed;width:64px;height:64px;z-index:51;pointer-events:none;color:var(--gold)}
+.c1{top:max(4px,env(safe-area-inset-top,0px));right:4px}
+.c2{top:max(4px,env(safe-area-inset-top,0px));left:4px;transform:scaleX(-1)}
+.c3{bottom:max(4px,env(safe-area-inset-bottom,0px));right:4px;transform:scaleY(-1)}
+.c4{bottom:max(4px,env(safe-area-inset-bottom,0px));left:4px;transform:scale(-1,-1)}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 1.1s,transform 1.1s ease;transform:scale(1.04);overflow-y:auto;text-align:center}
+.scene.on{opacity:1;visibility:visible;transform:none}
+h1,h2{font-family:'Reem Kufi','Amiri',serif;font-weight:700;background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.5}
+h1{font-size:clamp(2rem,8vw,3.6rem);letter-spacing:.02em}
+h2{font-size:clamp(1.5rem,6vw,2.3rem)}
+.crown{width:92px;margin-bottom:14px;filter:drop-shadow(0 0 10px rgba(212,175,55,.5))}
+.divider{display:flex;align-items:center;gap:12px;width:min(300px,70%);margin:18px auto;color:var(--gold)}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.sub{font-size:1.2rem;opacity:.85;max-width:30ch}
+.btn{margin-top:26px;font-family:'Reem Kufi',serif;font-size:1.2rem;color:#1a0a06;background:var(--goldgrad);border:0;padding:14px 38px;cursor:pointer;position:relative;outline:2px solid var(--gold-dk);outline-offset:5px;box-shadow:0 0 22px rgba(212,175,55,.35);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(246,227,161,.55)}
+.btn:focus-visible{outline-color:var(--gold-lt)}
+.btn:disabled{opacity:.6;cursor:wait}
+/* envelope */
+.stage{perspective:1100px;width:min(340px,82vw);height:calc(min(340px,82vw)*.68);position:relative;margin-top:30px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.env{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(14deg);transition:transform 1s ease;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:rotateX(14deg) translateY(-8px)}}
+.env .body{position:absolute;inset:0;background:linear-gradient(160deg,#1b0a0d,#0a0405);border:2px solid var(--gold);box-shadow:0 20px 40px rgba(0,0,0,.7),0 0 30px rgba(212,175,55,.2);z-index:3;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.env .body::after{content:"";position:absolute;inset:8px;border:1px solid var(--gold-dk)}
+.env .pocket{position:absolute;inset:0;background:var(--wine);border:2px solid var(--gold);z-index:1}
+.letter{position:absolute;left:8%;right:8%;top:8%;bottom:8%;background:linear-gradient(#2b0c12,#1a070b);border:1px solid var(--gold);z-index:2;transition:transform 1.2s cubic-bezier(.5,0,.2,1) .7s}
+.flap{position:absolute;left:0;right:0;top:0;height:56%;transform-origin:top;z-index:4;transition:transform .9s cubic-bezier(.6,0,.3,1),z-index 0s .45s;transform-style:preserve-3d}
+.flap i{position:absolute;inset:0;background:linear-gradient(180deg,#2a0d12,#120608);clip-path:polygon(0 0,100% 0,50% 100%);border:0;backface-visibility:hidden}
+.flap svg{position:absolute;inset:0;width:100%;height:100%}
+.seal{position:absolute;left:50%;top:48%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold-lt),var(--gold) 50%,var(--gold-dk));z-index:6;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.6);transition:opacity .4s}
+.seal svg{width:30px;fill:#3a0912}
+.env.open{animation:none;transform:rotateX(8deg) translateY(30px)}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-70%) scale(1.08)}
+.hint{margin-top:44px;font-size:1.1rem;opacity:.75;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+/* paper */
+.paper{width:min(620px,100%);margin:auto;padding:34px 26px;background:linear-gradient(160deg,#2a0a12,#150609);border:2px solid var(--gold);outline:1px solid var(--gold-dk);outline-offset:6px;box-shadow:0 0 40px rgba(0,0,0,.8),0 0 30px rgba(212,175,55,.18);text-align:right}
+.paper p{font-size:clamp(1.25rem,4.6vw,1.6rem);line-height:2.1;margin-bottom:1.3em;min-height:1em}
+.paper p span{opacity:0;transition:opacity .6s ease}
+.paper p span.v{opacity:1}
+#scene-msg{justify-content:flex-start;padding-top:56px}
+.reveal{opacity:0;transition:opacity 1.2s}
+.reveal.on{opacity:1}
+/* form */
+textarea{width:min(560px,100%);min-height:170px;margin-top:22px;padding:16px;font:inherit;font-size:1.25rem;line-height:1.9;color:var(--ink);background:rgba(7,4,5,.7);border:1px solid var(--gold);outline:1px solid var(--gold-dk);outline-offset:4px;resize:vertical;direction:rtl}
+textarea:focus{box-shadow:0 0 18px rgba(212,175,55,.35)}
+.status{margin-top:18px;font-size:1.2rem;min-height:1.6em}
+.status.err{color:#ff9d8a}.status.ok{color:var(--gold-lt)}
+.snd{position:fixed;z-index:60;top:max(22px,calc(env(safe-area-inset-top,0px) + 18px));left:22px;width:40px;height:40px;border:1px solid var(--gold);background:rgba(7,4,5,.7);color:var(--gold);border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.snd svg{width:20px;fill:currentColor}
+#dust{position:fixed;inset:0;pointer-events:none}
+h1,h2{background-size:220% 100%;animation:shim 6s linear infinite}
+@keyframes shim{to{background-position:-220% 0}}
+.btn{overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:sw 3.5s infinite}
+@keyframes sw{to{left:140%}}
+.note{margin-top:18px;font-size:1rem;opacity:.6}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="orn" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 60V8Q4 4 8 4h52"/><path d="M12 60V16Q12 12 16 12h44" opacity=".6"/><path d="M20 20q10 0 10 10t-10 10q-6-2-6-8t6-8z"/><path d="M34 12q8 2 6 10M12 34q2 8 10 6"/></g><circle cx="9" cy="9" r="2.4" fill="currentColor"/></symbol>
+<symbol id="crown" viewBox="0 0 100 70"><path d="M8 58L2 18l26 20L50 6l22 32 26-20-6 40z" fill="url(#g)" stroke="#8a6a16" stroke-width="1.5"/><rect x="8" y="58" width="84" height="8" rx="2" fill="url(#g)" stroke="#8a6a16"/><circle cx="2" cy="16" r="4" fill="#f6e3a1"/><circle cx="50" cy="5" r="4.5" fill="#f6e3a1"/><circle cx="98" cy="16" r="4" fill="#f6e3a1"/><circle cx="50" cy="48" r="4" fill="#7a0f22"/><circle cx="28" cy="50" r="3" fill="#7a0f22"/><circle cx="72" cy="50" r="3" fill="#7a0f22"/></symbol>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a16"/><stop offset=".4" stop-color="#f6e3a1"/><stop offset=".7" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6a16"/></linearGradient>
+</defs></svg>
+
+<canvas id="dust"></canvas>
+<div class="frame"></div>
+<svg class="corner c1"><use href="#orn"/></svg><svg class="corner c2"><use href="#orn"/></svg><svg class="corner c3"><use href="#orn"/></svg><svg class="corner c4"><use href="#orn"/></svg>
+
+<button class="snd" id="snd" aria-label="تشغيل أو إيقاف الصوت" title="الصوت"><svg viewBox="0 0 24 24" id="sndIcon"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+
+<section class="scene on" id="s1">
+  <svg class="crown" viewBox="0 0 100 70"><use href="#crown"/></svg>
+  <h1>رسالة خاصة</h1>
+  <div class="divider"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div>
+  <p class="sub">كلمات كتبتها لكِ، بكل ما أستطيع من صدق.</p>
+  <button class="btn" id="open1">افتح المفاجأة</button>
+  <p class="note">شغّل صوت جهازك للتجربة الكاملة</p>
+</section>
+
+<section class="scene" id="s2">
+  <h2>وصلكِ ظرف ملكي</h2>
+  <div class="stage" id="stage" role="button" tabindex="0" aria-label="افتح الظرف">
+    <div class="env" id="env">
+      <div class="pocket"></div>
+      <div class="letter"></div>
+      <div class="body"></div>
+      <div class="flap"><i></i></div>
+      <div class="seal"><svg viewBox="0 0 100 70"><use href="#crown"/></svg></div>
+    </div>
+  </div>
+  <p class="hint" id="hint">المسي الظرف لتفتحيه</p>
+</section>
+
+<section class="scene" id="s3">
+  <div class="paper">
+    <svg class="crown" viewBox="0 0 100 70" style="width:54px;display:block;margin:0 auto 6px"><use href="#crown"/></svg>
+    <div class="divider"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div>
+    <div id="msg"></div>
+    <div class="divider"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div>
+  </div>
+  <button class="btn reveal" id="next3" style="margin-bottom:40px">أكمل</button>
+</section>
+
+<section class="scene" id="s4">
+  <h2>دلوقتي عايز أسمع منك</h2>
+  <div class="divider"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div>
+  <p class="sub">نفسي أعرف إيه اللي مضايقك، وإيه اللي ممكن أعمله عشان أصلح اللي حصل.</p>
+  <form id="form" action="https://formspree.io/f/xppzronk" method="POST" style="width:100%;display:flex;flex-direction:column;align-items:center">
+    <label for="reply" style="position:absolute;left:-9999px">ردك</label>
+    <textarea id="reply" name="message" required placeholder="اكتبي هنا بحرية..."></textarea>
+    <button class="btn" id="send" type="submit">إرسال</button>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </form>
+</section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var paragraphs=[
+"معرفش اقولك ايه بس ممكن مكونش احسن حد قابلتيه وممكن اكون اسوائهم كمان بس بجد معرفش اعمل ايه نفسي ارضيكي بس انتي مش راضيه تقولي اعمل ليكي ايه",
+"بس علي العموما اسف اعرف اني زعلت وجرحتك اكتر من اني بفرحك بس ان شاء الله الرساله دي تعجبك وتقدر تقولي مالك وزعلان من ايه",
+"انا مش عايزك تكون زعلان وانا ف حياتك يب ممكن اسواء شخص قابلتو بس ان شاء الله بحاول اتغير عشانك"];
+
+/* floating gold dust */
+(function(){var c=$('dust'),x=c.getContext('2d'),W,H,P=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<46;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,s:Math.random()*.35+.1,a:Math.random()*6.28});
+function f(){x.clearRect(0,0,W,H);P.forEach(function(p){p.y-=p.s;p.a+=.02;p.x+=Math.sin(p.a)*.25;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}x.globalAlpha=.25+.35*Math.abs(Math.sin(p.a));x.fillStyle='#f6e3a1';x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fill()});if(!reduce)requestAnimationFrame(f)}f()})();
+
+/* sound (WebAudio, no files) - on by default, starts at first tap */
+var on=true,ctx,master,amb,S=[523,587,659,784,880,1047];
+var ON='<path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/>',OFF='<path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none"/>';
+function AC(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=on?1:0;master.connect(ctx.destination)}if(ctx.state==='suspended')ctx.resume();return ctx}
+function tone(f,d,t,v,type){if(!on)return;try{AC();var o=ctx.createOscillator(),g=ctx.createGain(),s=ctx.currentTime+(t||0);o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v||.07,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(master);o.start(s);o.stop(s+d)}catch(e){}}
+function noise(d,t,v,fq){if(!on)return;try{AC();var n=ctx.sampleRate*d|0,b=ctx.createBuffer(1,n,ctx.sampleRate),a=b.getChannelData(0);for(var i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);var s=ctx.createBufferSource();s.buffer=b;var f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=fq||1500;var g=ctx.createGain();g.gain.value=v||.1;s.connect(f);f.connect(g);g.connect(master);s.start(ctx.currentTime+(t||0))}catch(e){}}
+function chime(){tone(660,1.4,0);tone(880,1.6,.12);tone(1320,1.8,.26,.04)}
+function tick(i){tone(S[i%S.length],.6,0,.022)}
+function fanfare(){[523,659,784,1047].forEach(function(f,i){tone(f,1.6,i*.16,.06,'triangle')});tone(1568,2.2,.7,.03)}
+function ambient(){if(amb||!on)return;try{AC();amb=ctx.createGain();amb.gain.setValueAtTime(0,ctx.currentTime);amb.gain.linearRampToValueAtTime(.06,ctx.currentTime+5);var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;lp.connect(amb);amb.connect(master);
+[110,164.81,220,277.18].forEach(function(f,i){var o=ctx.createOscillator();o.type=i%2?'triangle':'sine';o.frequency.value=f;o.detune.value=(i-1.5)*6;o.connect(lp);o.start()});
+var l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=.12;lg.gain.value=200;l.connect(lg);lg.connect(lp.frequency);l.start();
+setInterval(function(){if(on)tone([880,988,1175,1319][Math.random()*4|0],3,0,.015)},4200)}catch(e){}}
+$('snd').onclick=function(){on=!on;AC();master.gain.value=on?1:0;if(on){ambient();chime()}$('snd').style.opacity=on?1:.5;$('sndIcon').innerHTML=on?ON:OFF};
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.btn'))tone(1046,.3,0,.035)});
+
+function show(id){document.querySelectorAll('.scene').forEach(function(s){s.classList.remove('on')});$(id).classList.add('on');$(id).scrollTop=0}
+
+$('open1').onclick=function(){AC();ambient();chime();show('s2')};
+
+var opened=false;
+function openEnv(){if(opened)return;opened=true;$('env').classList.add('open');$('hint').style.visibility='hidden';noise(.12,0,.25,2500);noise(.7,.5,.12,1800);tone(392,1.6,.9,.05);tone(587,1.8,1.1,.04);tone(784,2,1.3,.03);
+setTimeout(function(){show('s3');typeMsg()},reduce?100:2600)}
+$('stage').onclick=openEnv;
+$('stage').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}};
+
+function typeMsg(){
+  var box=$('msg'),pi=0;
+  function para(){
+    if(pi>=paragraphs.length){$('next3').classList.add('on');return}
+    var p=document.createElement('p'),words=paragraphs[pi].split(' '),spans=[];
+    words.forEach(function(w,i){var s=document.createElement('span');s.textContent=w+(i<words.length-1?' ':'');p.appendChild(s);spans.push(s)});
+    box.appendChild(p);pi++;
+    var i=0;(function step(){if(i>=spans.length){setTimeout(para,reduce?0:700);return}spans[i++].classList.add('v');tick(i);setTimeout(step,reduce?0:230)})();
+    p.scrollIntoView&&p.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  para();
+}
+$('next3').onclick=function(){chime();show('s4')};
+
+$('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var ta=$('reply'),st=$('status'),btn=$('send'),text=ta.value.trim();
+  if(!text){st.className='status err';st.textContent='اكتبي رسالتك أولاً ثم اضغطي إرسال.';return}
+  btn.disabled=true;st.className='status';st.textContent='جارٍ الإرسال...';
+  var fd=new FormData();fd.append('message',text);
+  fetch($('form').action,{method:'POST',body:fd,headers:{'Accept':'application/json'}})
+  .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+  .then(function(){st.className='status ok';st.textContent='وصلت رسالتك. شكراً لأنك قلتِ ما بداخلك.';ta.value='';ta.disabled=true;btn.textContent='تم الإرسال';fanfare()})
+  .catch(function(){st.className='status err';st.textContent='تعذّر الإرسال. رسالتك ما زالت مكتوبة، تحقّقي من الإنترنت وحاولي مرة أخرى.';btn.disabled=false});
+});
+})();
+</script>
+</body>
+</html>
